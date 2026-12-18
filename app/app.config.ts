@@ -29,16 +29,19 @@ export default defineAppConfig({
       'icon': 'i-simple-icons-instagram',
       'to': 'https://instagram.com/prograker',
       'target': '_blank',
+      'rel': 'noopener noreferrer',
       'aria-label': 'Instagram'
     }, {
       'icon': 'i-simple-icons-youtube',
       'to': 'https://www.youtube.com/@aghiljv',
       'target': '_blank',
+      'rel': 'noopener noreferrer',
       'aria-label': 'Youtube'
     }, {
       'icon': 'i-simple-icons-linkedin',
       'to': 'https://www.linkedin.com/in/aghil-jose/',
       'target': '_blank',
+      'rel': 'noopener noreferrer',
       'aria-label': 'Linkedin'
     }]
   }

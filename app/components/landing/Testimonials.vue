@@ -18,12 +18,7 @@ const requestUrl = useRequestURL()
 const getAvatarSrc = (avatar?: string | { src?: string }): string => {
   if (!avatar) return ''
   const rawSrc = typeof avatar === 'string' ? avatar : avatar.src || ''
-  if (!rawSrc) return ''
-  if (rawSrc.startsWith('http://') || rawSrc.startsWith('https://')) {
-    return rawSrc
-  }
-  const cleanSrc = rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
-  return `${requestUrl.origin}${cleanSrc}`
+  return resolveSafeImageUrl(rawSrc, requestUrl.origin)
 }
 </script>
 
