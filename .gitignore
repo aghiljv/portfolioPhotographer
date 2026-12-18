@@ -26,4 +26,11 @@ logs
 # VSC
 .history
 
+# Secrets & keys
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
 package-lock.json
