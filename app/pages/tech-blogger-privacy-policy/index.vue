@@ -39,37 +39,20 @@ useSeoMeta({
             Information We Collect
           </h2>
           <p>
-            Reading blog posts in the Tech Blogger app requires no account, sign-in, or
-            personal data.
-          </p>
-          <p>
-            If you choose to submit a comment on a blog post, we collect only the
-            <strong class="text-highlighted">Name</strong>,
-            <strong class="text-highlighted">Email address</strong>, and
-            <strong class="text-highlighted">Comment content</strong> you voluntarily enter.
+            The Tech Blogger app does not require an account or sign-in and does not
+            collect, store, or share any personal user data.
           </p>
         </section>
 
         <section class="space-y-2">
           <h2 class="text-lg font-semibold text-highlighted">
-            How We Use Information
+            Network Requests &amp; Security
           </h2>
           <p>
-            Comment information is used solely to display and moderate comments on blog
-            posts and to help prevent spam. We do not sell, rent, or share personal
-            information with third-party advertisers or data brokers.
-          </p>
-        </section>
-
-        <section class="space-y-2">
-          <h2 class="text-lg font-semibold text-highlighted">
-            Data Security
-          </h2>
-          <p>
-            All data transmitted between the Tech Blogger app and backend services
-            (<code>https://aghiljose.vercel.app</code>) is encrypted in transit using
-            HTTPS/TLS. While we take reasonable measures to protect submitted information,
-            no method of electronic transmission or storage is completely secure.
+            Blog posts are fetched from backend services
+            (<code>https://aghiljose.vercel.app</code>) over encrypted HTTPS/TLS
+            connections solely to display articles in the app. No personal user
+            information is transmitted or retained.
           </p>
         </section>
 
@@ -90,25 +73,11 @@ useSeoMeta({
 
         <section class="space-y-2">
           <h2 class="text-lg font-semibold text-highlighted">
-            Data Retention &amp; Deletion
-          </h2>
-          <p>
-            Submitted comments remain visible while the associated blog post is published.
-            To request deletion of your comment or email address, contact
-            <a
-              href="mailto:business@aghiljose.com"
-              class="text-primary underline"
-            >business@aghiljose.com</a>.
-          </p>
-        </section>
-
-        <section class="space-y-2">
-          <h2 class="text-lg font-semibold text-highlighted">
             Children's Privacy
           </h2>
           <p>
-            The Tech Blogger app is not directed at children under 13, and we do not
-            knowingly collect personal information from children under 13.
+            The Tech Blogger app is not directed at children under 13 and does not
+            collect personal information from anyone, including children under 13.
           </p>
         </section>
 
