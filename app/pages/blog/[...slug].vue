@@ -52,12 +52,8 @@ const components = {
     setup(props) {
       const resolvedSrc = computed(() => {
         if (!props.src) return ''
-        if (props.src.startsWith('http://') || props.src.startsWith('https://')) {
-          return props.src
-        }
         const origin = typeof window !== 'undefined' ? window.location.origin : ''
-        const cleanSrc = props.src.startsWith('/') ? props.src : `/${props.src}`
-        return `${origin}${cleanSrc}`
+        return resolveSafeImageUrl(props.src, origin)
       })
 
       return () => h('img', {

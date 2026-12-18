@@ -34,12 +34,7 @@ const requestUrl = useRequestURL()
 const getPostImageSrc = (image?: string | { src?: string }) => {
   if (!image) return ''
   const rawSrc = typeof image === 'string' ? image : image.src || ''
-  if (!rawSrc) return ''
-  if (rawSrc.startsWith('http://') || rawSrc.startsWith('https://')) {
-    return rawSrc
-  }
-  const cleanSrc = rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`
-  return `${requestUrl.origin}${cleanSrc}`
+  return resolveSafeImageUrl(rawSrc, requestUrl.origin)
 }
 </script>
 
