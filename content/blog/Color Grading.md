@@ -2,7 +2,7 @@
 title: "Color Grading Log Footage: A Structured Post-Production Workflow"
 description: "A step-by-step approach to transforming flat logarithmic video profiles into vibrant, cinematic imagery."
 date: 2026-09-26
-image: https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1600&h=900&q=80
+image: /assets/images/blog/color-grading/title.jpg
 minRead: 6
 author:
   name: Aghil Jose
@@ -17,7 +17,7 @@ To turn these gray files into rich, polished visuals, you need a disciplined col
 
 ## Step 1: Correct Color Management and Normalization
 
-![color-management](https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1600&h=900&q=80)
+![color-management](/assets/images/blog/color-grading/color-management.jpg)
 
 Before applying artistic creative looks, you must transform your flat Log image into a standard display color space (such as Rec.709).
 
@@ -26,7 +26,7 @@ Before applying artistic creative looks, you must transform your flat Log image 
 
 ## Step 2: Primary Adjustments (Luma and Chroma)
 
-![scopes-readout](https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&h=900&q=80)
+![scopes-readout](/assets/images/blog/color-grading/scopes-readout.jpg)
 
 With the image normalized, use video scopes (Waveform and Parade) rather than relying strictly on uncalibrated monitor displays:
 
@@ -35,7 +35,7 @@ With the image normalized, use video scopes (Waveform and Parade) rather than re
 
 ## Step 3: Secondary Adjustments and Creative Stylization
 
-![creative-grade](https://images.unsplash.com/photo-1518173946687-a4c8a383392e?auto=format&fit=crop&w=1600&h=900&q=80)
+![creative-grade](/assets/images/blog/color-grading/creative-grade.jpg)
 
 Once primary balance is achieved, move on to targeted adjustments:
 
