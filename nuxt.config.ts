@@ -28,7 +28,9 @@ export default defineNuxtConfig({
     prerender: {
       routes: [
         '/',
-        '/tech-blogger-privacy-policy/'
+        '/tech-blogger-privacy-policy/',
+        '/studio-privacy-policy/',
+        '/app-feed.json'
       ],
       crawlLinks: true
     }
