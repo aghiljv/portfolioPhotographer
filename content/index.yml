@@ -6,7 +6,7 @@ description: "I capture visual content that balances aesthetic precision, techni
 hero:
   links:
     - label: "Instagram"
-      to: "https://instagram.com/prograker"
+      to: "https://instagram.com/aghiljose"
       color: "primary"
     - label: "YouTube"
       to: "https://youtube.com/@aghiljv"
@@ -38,6 +38,7 @@ gear:
       items:
         - "Panasonic Lumix S5II (V-Log, 10-bit color, high dynamic range)"
         - "Lumix S 20-60mm f/3.5-5.6 (Versatile wide-to-standard zoom)"
+        - "LUMIX S 50mm F1.8 (Fast prime for portraits & low-light cinematography)"
         - "Sigma 60-600mm f/4.5-6.3 DG DN OS (Ultra-telephoto action & wildlife)"
     - category: "Stabilization & Movement"
       items:
@@ -91,7 +92,7 @@ faq:
       questions:
         - label: What camera and gear setup do you use?
           content: |
-            My core production kit includes a full-frame Panasonic Lumix S5II camera body, Lumix 20-60mm and Sigma 60-600mm lenses, a DJI RS 4 Mini gimbal, fluid-head tripods, studio lights, and a DJI Air 3S drone.
+            My core production kit includes a full-frame Panasonic Lumix S5II camera body, Lumix 20-60mm, LUMIX S 50mm F1.8, and Sigma 60-600mm lenses, a DJI RS 4 Mini gimbal, fluid-head tripods, studio lights, and a DJI Air 3S drone.
         - label: Do you offer certified drone footage?
           content: |
             Yes. I operate under the EU A1/A3 drone certification guidelines using a DJI Air 3S for high-resolution aerial photo and 4K video coverage, adhering strictly to local airspace regulations.

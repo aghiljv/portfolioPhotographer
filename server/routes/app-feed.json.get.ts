@@ -19,6 +19,7 @@ const DEFAULT_GEAR: GearCategory[] = [
     items: [
       'Panasonic Lumix S5II (V-Log, 10-bit color, high dynamic range)',
       'Lumix S 20-60mm f/3.5-5.6 (Versatile wide-to-standard zoom)',
+      'LUMIX S 50mm F1.8 (Fast prime for portraits & low-light cinematography)',
       'Sigma 60-600mm f/4.5-6.3 DG DN OS (Ultra-telephoto action & wildlife)'
     ]
   },
@@ -131,15 +132,6 @@ export default defineEventHandler(async (event) => {
     }
   })
 
-  const testimonials = Array.isArray(indexDoc?.testimonials)
-    ? indexDoc.testimonials.map(item => ({
-        quote: item.quote,
-        authorName: item.author?.name || '',
-        authorDescription: item.author?.description || '',
-        avatar: resolveAbsoluteUrl(item.author?.avatar?.src, STUDIO_ORIGIN)
-      }))
-    : []
-
   const galleryImages = services
     .filter(service => service.image.endsWith('.jpg'))
     .map(service => ({
@@ -161,7 +153,7 @@ export default defineEventHandler(async (event) => {
       bookingUrl: 'https://cal.com/aghiljosebusiness/15min',
       websiteUrl: STUDIO_ORIGIN,
       privacyPolicyUrl: `${STUDIO_ORIGIN}/studio-privacy-policy/`,
-      instagramUrl: 'https://instagram.com/prograker',
+      instagramUrl: 'https://instagram.com/aghiljose',
       youtubeUrl: 'https://www.youtube.com/@aghiljv',
       linkedinUrl: 'https://www.linkedin.com/in/aghil-jose/'
     },
@@ -169,7 +161,6 @@ export default defineEventHandler(async (event) => {
     galleryImages,
     services,
     gear: extractGear(indexDoc),
-    testimonials,
     faq: extractFaq(indexDoc),
     posts
   }

@@ -27,7 +27,7 @@ export default defineAppConfig({
     colorMode: false,
     links: [{
       'icon': 'i-simple-icons-instagram',
-      'to': 'https://instagram.com/prograker',
+      'to': 'https://instagram.com/aghiljose',
       'target': '_blank',
       'rel': 'noopener noreferrer',
       'aria-label': 'Instagram'
