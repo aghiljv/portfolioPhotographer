@@ -2,7 +2,7 @@
 title: "Mastering Prime Lenses: Why Fixed Focal Lengths Elevate Your Craft"
 description: "Discover how switching to prime lenses can drastically sharpen your images and transform your compositional instincts."
 date: 2026-09-26
-image: https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=1600&h=900&q=80
+image: /assets/images/blog/mastering-prime-lenses/title.jpg
 minRead: 6
 author:
   name: Aghil Jose
@@ -17,7 +17,7 @@ Whether you are shooting landscapes at sunrise or capturing quiet portrait momen
 
 ## Superior Optical Clarity and Wider Apertures
 
-![lens-glass](https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&h=900&q=80)
+![lens-glass](/assets/images/blog/mastering-prime-lenses/lens-glass.jpg)
 
 Because prime lenses are engineered for a single focal length, their internal optical design is significantly less complex than that of a zoom lens. With fewer moving glass elements required to adjust focal length, primes deliver noticeably sharper images from edge to edge with minimal chromatic aberration.
 
@@ -33,7 +33,7 @@ Shooting wide open produces a shallow depth of field, rendering smooth backgroun
 
 ## Framing with Your Feet: Compositional Discipline
 
-![composition](https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=1600&h=900&q=80)
+![composition](/assets/images/blog/mastering-prime-lenses/composition.jpg)
 
 Zooming with a ring often encourages stationary shooting. When you are restricted to a single focal length, you are forced to move physically in space to adjust your framing.
 
@@ -44,7 +44,7 @@ This physical movement completely alters perspective:
 
 ## Portability and Field Ergonomics
 
-![field-gear](https://images.unsplash.com/photo-1512790182412-b19e6d611397?auto=format&fit=crop&w=1600&h=900&q=80)
+![field-gear](/assets/images/blog/mastering-prime-lenses/field-gear.jpg)
 
 Carrying heavy glass during long shoots or full-day location scouting can introduce physical fatigue that stifles creativity. Compact primes reduce overall setup weight, making your camera less intrusive in candid situations and far easier to balance on lightweight support gear.
 
