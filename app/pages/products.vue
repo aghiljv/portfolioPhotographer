@@ -15,6 +15,7 @@ const { data: products } = await useAsyncData('products', () => {
 })
 
 const { global } = useAppConfig()
+const { openBookingModal } = useBookingModal()
 
 useSeoMeta({
   title: page.value?.seo.title || page.value?.title,
@@ -34,7 +35,15 @@ useSeoMeta({
     }">
       <template #links>
         <div v-if="page.links" class="flex items-center gap-2">
-          <UButton :label="page.links[0]?.label" v-bind="page.links[0]" target="_blank" rel="noopener noreferrer" />
+          <UButton
+            type="button"
+            :label="page.links[0]?.label || 'Let\'s talk'"
+            :color="page.links[0]?.color || 'neutral'"
+            :variant="page.links[0]?.variant"
+            :icon="page.links[0]?.icon"
+            :size="page.links[0]?.size"
+            @click="openBookingModal()"
+          />
           <UButton :to="`mailto:${global.email}`" v-bind="page.links[1]" />
         </div>
       </template>
@@ -56,16 +65,16 @@ useSeoMeta({
             </span>
           </template>
           <template #footer>
-            <!-- <ULink
-              :to="project.url"
-              class="text-sm text-primary flex items-center"
-            >
-              View Project
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="size-4 text-primary transition-all opacity-0 group-hover:translate-x-1 group-hover:opacity-100"
-              />
-            </ULink> -->
+            <UButton
+              type="button"
+              variant="link"
+              color="primary"
+              size="sm"
+              class="px-0"
+              trailing-icon="i-lucide-calendar"
+              label="Book a call"
+              @click="openBookingModal({ serviceTitle: project.title })"
+            />
           </template>
           <img :src="project.image" :alt="project.title" class="object-cover w-full h-48 rounded-lg">
         </UPageCard>

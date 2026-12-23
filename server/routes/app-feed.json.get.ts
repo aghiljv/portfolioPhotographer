@@ -151,6 +151,26 @@ export default defineEventHandler(async (event) => {
       droneBadge: 'EU A1/A3 Certified Drone',
       email: 'business@aghiljose.com',
       bookingUrl: 'https://cal.com/aghiljosebusiness/15min',
+      bookingOptions: [
+        {
+          minutes: 15,
+          label: '15 min',
+          subtitle: 'Quick intro & availability',
+          url: 'https://cal.com/aghiljosebusiness/15min'
+        },
+        {
+          minutes: 30,
+          label: '30 min',
+          subtitle: 'Project scope & creative brief',
+          url: 'https://cal.com/aghiljosebusiness/30min'
+        },
+        {
+          minutes: 60,
+          label: '60 min',
+          subtitle: 'In-depth production planning',
+          url: 'https://cal.com/aghiljosebusiness/60min'
+        }
+      ],
       websiteUrl: STUDIO_ORIGIN,
       privacyPolicyUrl: `${STUDIO_ORIGIN}/studio-privacy-policy/`,
       instagramUrl: 'https://instagram.com/aghiljose',
