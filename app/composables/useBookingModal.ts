@@ -5,6 +5,91 @@ export interface BookingOption {
   url: string
 }
 
+export interface CalApiFn {
+  (...args: unknown[]): void
+  q?: unknown[][]
+}
+
+export interface CalGlobal extends CalApiFn {
+  loaded?: boolean
+  ns: Record<string, CalApiFn>
+}
+
+declare global {
+  interface Window {
+    Cal?: CalGlobal
+  }
+}
+
+export function extractCalLink(baseUrl: string): string {
+  try {
+    const url = new URL(baseUrl)
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      return ''
+    }
+    return url.pathname
+      .replace(/^\/+|\/+$/g, '')
+      .replace(/\/embed$/i, '')
+  } catch {
+    return ''
+  }
+}
+
+export function ensureCalEmbedLoaded(): CalGlobal | null {
+  if (typeof window === 'undefined') {
+    return null
+  }
+  if (window.Cal) {
+    return window.Cal
+  }
+
+  const pushCommand = (target: CalApiFn, args: unknown[]) => {
+    target.q = target.q || []
+    target.q.push(args)
+  }
+
+  const cal: CalGlobal = Object.assign(
+    function (...args: unknown[]) {
+      if (!cal.loaded) {
+        cal.ns = {}
+        cal.q = cal.q || []
+        const script = document.createElement('script')
+        script.src = 'https://app.cal.com/embed/embed.js'
+        script.async = true
+        document.head.appendChild(script)
+        cal.loaded = true
+      }
+
+      if (args[0] === 'init') {
+        const namespace = args[1]
+        if (typeof namespace === 'string') {
+          const nsApi: CalApiFn = cal.ns[namespace] || Object.assign(
+            function (...nsArgs: unknown[]) {
+              pushCommand(nsApi, nsArgs)
+            },
+            { q: [] as unknown[][] }
+          )
+          cal.ns[namespace] = nsApi
+          pushCommand(nsApi, args)
+          pushCommand(cal, ['initNamespace', namespace])
+        } else {
+          pushCommand(cal, args)
+        }
+        return
+      }
+
+      pushCommand(cal, args)
+    },
+    {
+      ns: {} as Record<string, CalApiFn>,
+      q: [] as unknown[][]
+    }
+  )
+
+  window.Cal = cal
+  return cal
+}
+
 export function buildCalBookingUrl(
   baseUrl: string,
   options?: {
