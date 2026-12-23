@@ -43,12 +43,14 @@ const modalTitle = computed(() => {
     : 'Schedule a Call'
 })
 
-const embedCalUrl = computed(() => {
-  return buildCalBookingUrl(selectedOption.value.url, {
-    serviceTitle: serviceTitle.value,
-    embed: true,
-    theme: colorMode.value === 'dark' ? 'dark' : 'light'
-  })
+const calLink = computed(() => extractCalLink(selectedOption.value.url))
+
+const embedTheme = computed<'light' | 'dark'>(() => {
+  return colorMode.value === 'dark' ? 'dark' : 'light'
+})
+
+const embedKey = computed(() => {
+  return `${calLink.value}|${serviceTitle.value}|${embedTheme.value}`
 })
 
 const directCalUrl = computed(() => {
@@ -56,14 +58,6 @@ const directCalUrl = computed(() => {
     serviceTitle: serviceTitle.value,
     embed: false
   })
-})
-
-const isFrameLoading = ref(true)
-
-watch([isOpen, embedCalUrl], ([open]) => {
-  if (open) {
-    isFrameLoading.value = true
-  }
 })
 </script>
 
@@ -102,24 +96,13 @@ watch([isOpen, embedCalUrl], ([open]) => {
         />
       </div>
 
-      <div class="relative w-full h-[65vh] min-h-[460px] max-h-[680px] rounded-lg overflow-hidden border border-default bg-elevated/40">
-        <div
-          v-if="isFrameLoading"
-          class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm text-muted"
-        >
-          <UIcon name="i-lucide-loader-circle" class="size-6 animate-spin text-muted" />
-          <span>Loading Cal.com…</span>
-        </div>
-        <iframe
-          v-if="isOpen && embedCalUrl"
-          :key="embedCalUrl"
-          :src="embedCalUrl"
-          :title="`Cal.com ${selectedOption.label} booking calendar`"
-          class="w-full h-full border-0"
-          loading="eager"
-          @load="isFrameLoading = false"
-        />
-      </div>
+      <CalEmbed
+        v-if="isOpen && calLink"
+        :key="embedKey"
+        :cal-link="calLink"
+        :service-title="serviceTitle"
+        :theme="embedTheme"
+      />
     </template>
   </UModal>
 </template>
