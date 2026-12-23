@@ -57,6 +57,7 @@ const [{ data: navigation }, { data: files }] = await Promise.all([
         :links="navLinks"
         :fuse="{ resultLimit: 42 }"
       />
+      <BookingModal />
     </ClientOnly>
   </UApp>
 </template>

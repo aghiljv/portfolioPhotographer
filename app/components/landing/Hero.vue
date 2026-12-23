@@ -2,6 +2,7 @@
 import type { IndexCollectionItem } from '@nuxt/content'
 
 const { footer, global } = useAppConfig()
+const { openBookingModal } = useBookingModal()
 
 defineProps<{
   page: IndexCollectionItem
@@ -103,13 +104,13 @@ defineProps<{
         <div v-if="page.hero.links" class="flex items-center gap-2">
           <UButton v-bind="page.hero.links[0]" />
           <UButton
+            type="button"
             :color="global.available ? 'success' : 'error'"
             variant="ghost"
             class="gap-2"
-            :to="global.available ? global.meetingLink : ''"
-            target="_blank"
-            rel="noopener noreferrer"
+            :disabled="!global.available"
             :label="global.available ? 'Available for new jobs' : 'Not Available for new jobs'"
+            @click="global.available && openBookingModal()"
           >
             <template #leading>
               <span class="relative flex size-2">
